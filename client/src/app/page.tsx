@@ -15,6 +15,7 @@ export default function Home() {
 
     if (!token) {
       router.push("/login");
+      return;
     }
 
     const fetchAllProfiles = async () => {
