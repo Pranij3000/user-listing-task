@@ -1,4 +1,5 @@
 "use client";
+import { useRouter } from "next/navigation";
 import { Input } from "@/src/components/ui/input";
 import { Field, FieldLabel } from "@/src/components/ui/field";
 import { useForm } from "react-hook-form";
@@ -7,12 +8,15 @@ import { Button } from "../ui/button";
 import { loginUser } from "@/src/services/services";
 
 export default function LoginForm() {
+  const router = useRouter();
   const { register, handleSubmit } = useForm<User>();
 
   const onSubmit = async (data: User) => {
     try {
       const res = await loginUser(data);
-      console.log(res);
+      localStorage.setItem("token", res.data.accessToken);
+      alert("user logged in. Redirecting to the dashboard");
+      router.push("/");
     } catch (error) {
       alert(error);
     }

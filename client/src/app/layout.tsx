@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
-import { Outfit, Geist } from "next/font/google";
+import { Outfit } from "next/font/google";
 import "./globals.css";
-import { cn } from "@/src/lib/utils";
-
-const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
 const outfit = Outfit({
   variable: "--font-outfit-main",
@@ -23,7 +20,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={cn("h-full", "antialiased", outfit.variable, "font-sans", geist.variable)}
+      className={`h-full antialiased ${outfit.variable} font-sans`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>

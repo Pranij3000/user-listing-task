@@ -9,3 +9,15 @@ export const registerUser = (user: User) => {
 export const loginUser = (user: User) => {
   return axios.post(`${url}/auth/login`, user);
 };
+
+export const getUsers = () => {
+  const token = localStorage.getItem("token");
+
+  const response = axios.get(`${url}/profiles`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  return response.then((res) => res.data);
+};
